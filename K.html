@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Full-Size Random Digits Popup</title>
+</head>
+<body>
+    <p>Loading... If popups are blocked, allow them and refresh the page.</p>
+    
+    <script>
+        window.onload = function() {
+            const width = window.screen.width;
+            const height = window.screen.height;
+            
+            // Define the HTML content for the popup
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Random Digits</title>
+                    <style>
+                        body {
+                            margin: 0;
+                            padding: 0;
+                            font-family: monospace;
+                            background-color: black;
+                            color: green;
+                            overflow: hidden;
+                            height: 100vh;
+                            width: 100vw;
+                        }
+                        #output {
+                            white-space: pre-wrap;
+                            font-size: 14px;
+                            line-height: 1;
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div id="output"></div>
+                    <script>
+                        const output = document.getElementById('output');
+                        
+                        function generateRandomDigits() {
+                            const fontSize = 14;
+                            const rows = Math.ceil(window.innerHeight / fontSize);
+                            const cols = Math.ceil(window.innerWidth / (fontSize * 0.6));
+                            
+                            let screen = '';
+                            for (let r = 0; r < rows; r++) {
+                                for (let c = 0; c < cols; c++) {
+                                    screen += Math.floor(Math.random() * 4);
+                                }
+                                screen += '\\n';
+                            }
+                            output.textContent = screen;
+                        }
+                        
+                        generateRandomDigits();
+                        setInterval(generateRandomDigits, 100);
+                        window.addEventListener('resize', generateRandomDigits);
+                    </script>
+                </body>
+                </html>
+            `;
+            
+            // Encode and create data URL
+            const encodedHtml = encodeURIComponent(htmlContent);
+            const dataUrl = 'data:text/html;charset=utf-8,' + encodedHtml;
+            
+            // Open the full-size popup
+            const popup = window.open(dataUrl, 'RandomDigitsFull', 'width=' + width + ',height=' + height + ',scrollbars=no,resizable=yes,top=0,left=0');
+            
+            if (!popup) {
+                alert('Popup blocked! Please allow popups for this site and refresh.');
+            }
+        };
+    </script>
+</body>
+</html>
